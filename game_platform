@@ -1,33 +1,11 @@
 #Authors: Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
-#Description: Make a platformer game in python for  a school project.
+#Description: Make a platform for the platformer game.
 
 import pygame
 
+def draw_platforms(screen):
 
-# Initialize pygame
-pygame.init()
-
-# Create platformer game window
-screen = pygame.display.set_mode((1000, 600))
-pygame.display.set_caption("Platform Fighter")
-
-# Create clock for game
-clock = pygame.time.Clock()
-
-# Main loop for game
-running = True
-
-while running:
-
-    # Allow for a quiting option when running
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-             running = False
-
-    # Draw background
-    screen.fill((135, 206, 235))
-
-# Draw platforms
+    # Draw platforms
     pygame.draw.rect(screen, (0, 150, 0),
                      (100, 450, 800, 30))
     pygame.draw.rect(screen, (0, 150, 0),
@@ -36,13 +14,5 @@ while running:
                      (665, 300, 175, 30))
     pygame.draw.rect(screen, (0, 150, 0),
                      (412.5, 190, 175, 30))
-    # Draw players
-    pygame.draw.rect(screen, (150, 0, 0),
-                     (300, 350, 40, 100))
 
-    pygame.draw.rect(screen, (0, 0, 255),
-                     (600, 350, 40, 100))
-
-    # Update display on screen and limit frame rate to 60 FPS
-    pygame.display.flip()
-    clock.tick(60)
+# Could make more variables in the future in this code with those maps Hugh found
