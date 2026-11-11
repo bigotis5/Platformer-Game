@@ -1,1 +1,29 @@
-platform info
+#Authors: Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
+#Description: Make a platformer game in python for  a school project.
+
+import pygame
+
+
+# Initialize pygame
+pygame.init()
+
+# Create platformer game window
+screen = pygame.display.set_mode((1000, 600))
+pygame.display.set_caption("Platform Fighter")
+# Main loop for game
+while running:
+  # Draw platforms
+    pygame.draw.rect(screen, (0, 150, 0),
+                     (100, 450, 800, 30))
+    pygame.draw.rect(screen, (0, 150, 0),
+                     (160, 300, 175, 30))
+    pygame.draw.rect(screen, (0, 150, 0),
+                     (665, 300, 175, 30))
+    pygame.draw.rect(screen, (0, 150, 0),
+                     (412.5, 190, 175, 30))
+    # Draw players
+    pygame.draw.rect(screen, (150, 0, 0),
+                     (300, 350, 40, 100))
+
+    pygame.draw.rect(screen, (0, 0, 255),
+                     (600, 350, 40, 100))
