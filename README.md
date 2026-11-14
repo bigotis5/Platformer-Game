@@ -1,2 +1,3 @@
 # Platformer-Game
-Class project
+## NOTE FOR SYSTEM
+Pygame is not compatible with Python 3.14
