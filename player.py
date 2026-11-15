@@ -1,6 +1,6 @@
 #Authors: Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
 #Date: 11/14/26
-#Description: Make a platformer game in python for  a school project.
+#Description: Player class for moving and drawing each player.
 
 import pygame
 
@@ -8,15 +8,15 @@ import pygame
 class Player:
     def __init__(self, x, y, color, controls):
 
-        self.x = x
-        self.y = y
-        self.color = color
-        self.speed = 5
-        self.controls = controls
-        self.width = 40
-        self.height = 100
+        self.x = x    # Horizontal position
+        self.y = y    # Vertical position
+        self.color = color    # Player color
+        self.speed = 5    # Player speed
+        self.controls = controls    # Player controls
+        self.width = 40    # Player width
+        self.height = 100    # Player height
 
-    # Define movement class left and right
+    # Define player movement left and right
     def move(self):
 
         keys = pygame.key.get_pressed()
