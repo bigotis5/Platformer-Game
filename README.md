@@ -3,6 +3,7 @@ A 2D multiplayer platformer fighting game where players can pick from a variety 
 ## Authors: 
 Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
 ## How to Install and Run
+- Install pygame-ce
 - Download Repository
 - In the project folder, run: python3 main.py
 ## How to Play
