@@ -1,6 +1,6 @@
 #Authors: Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
 #Date: 11/14/26
-#Description: Make a platformer game in python for  a school project.
+#Description: Main file for King of Platforms. Creates game window with both players, and runs game loop.
 
 import pygame
 from player import Player
@@ -13,25 +13,25 @@ def main():
     pygame.init()
 
     # Create game window
-    screen = pygame.display.set_mode((1000, 600))
-    pygame.display.set_caption("Platform Fighter")
+    screen = pygame.display.set_mode((1000, 600))    # Set game window 1000x600
+    pygame.display.set_caption("King of Platforms")
 
     # Create clock
-    clock = pygame.time.Clock()
+    clock = pygame.time.Clock()    # Controls game speed
 
-    # Create player 1 (color, height, width & position)
+    # Create player 1 (x, y, color, controls)
     player1 = Player(300, 350, (150, 0, 0), {
-        "left": pygame.K_a,
-        "right": pygame.K_d
+        "left": pygame.K_a,    # A moves left
+        "right": pygame.K_d    # D moves right
     })
 
-    # Create player 2 (color, height, width & position)
+    # Create player 2 (x, y, color, controls)
     player2 = Player(600, 350, (0, 0, 255), {
-        "left": pygame.K_LEFT,
-        "right": pygame.K_RIGHT
+        "left": pygame.K_LEFT,    # Left arrow moves left
+        "right": pygame.K_RIGHT    # Right arrow moves right
     })
 
-    # Main loop for game
+    # Main loop for game (keeps looping when true)
     running = True
 
     while running:
