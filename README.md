@@ -1,5 +1,13 @@
-# Platformer-Game: KING OF PLATFORMS
-Authors: Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
+# KING OF PLATFORMS
+A 2D multiplayer platformer fighting game where players can pick from a variety of fighters and battle against their friends
+## Authors: 
+Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
+## How to Install and Run
+- Download or Clone Repository
+- In the project folder, run: python3 main.py
+## How to Play
+- The game is played using keyboard controls:
+- PLAYER 1 Controls: 
 ## NOTE FOR SYSTEM
 Pygame is not compatible with Python 3.14 and requires pygame-ce
 ## Requirements
