@@ -7,7 +7,8 @@ Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
 - In the project folder, run: python3 main.py
 ## How to Play
 - The game is played using keyboard controls:
-- PLAYER 1 Controls: 
+- **PLAYER 1:** Move left (A), Move Right (D)
+- **PLAYER 2:** Move left (Left Arrow), Move Right (Right Arrow)
 ## NOTE FOR SYSTEM
 Pygame is not compatible with Python 3.14 and requires pygame-ce
 ## Requirements
