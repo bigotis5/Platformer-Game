@@ -1,4 +1,5 @@
 #Authors: Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
+# Date: 11/15/26
 #Description: Make a platformer game in python for  a school project.
 
 import csv
@@ -7,7 +8,7 @@ from combat import Weapon
 
 # Physics settings
 GRAVITY = 0.6
-JUMP_SPEED = -13
+JUMP_SPEED = -13    
 MAX_JUMPS = 2        # One jump plus one double jump
 FRICTION = 0.88      # Slows knockback down over time
 BASE_SPEED = 5       # Multiplied by each character's speed from the CSV
@@ -30,7 +31,7 @@ DEFAULT_CHARACTER = {
 # Read every character from the CSV file into a list of dictionaries
 def load_characters(path):
 
-    characters = []
+    characters = []    # List to hold characters
 
     with open(path, newline="") as file:
         for row in csv.DictReader(file):
