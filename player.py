@@ -4,11 +4,12 @@
 
 import csv
 import pygame
+import os
 from combat import Weapon
 
 # Physics settings
 GRAVITY = 0.6
-JUMP_SPEED = -13    
+JUMP_SPEED = -13
 MAX_JUMPS = 2        # One jump plus one double jump
 FRICTION = 0.88      # Slows knockback down over time
 BASE_SPEED = 5       # Multiplied by each character's speed from the CSV
@@ -45,7 +46,8 @@ def load_characters(path):
                 "weapon_length": int(row["weapon_length"]),
                 "weapon_thickness": int(row["weapon_thickness"]),
                 "knockback": float(row["knockback"]),
-                "cooldown": int(row["cooldown"])
+                "cooldown": int(row["cooldown"]),
+                "facing": row["facing"]
             })
 
     return characters
@@ -63,16 +65,43 @@ class Player:
 
         self.set_character(DEFAULT_CHARACTER)
 
-    # Give the player a character's size, speed and weapon, then reset them
+    # Give the player a character's size, speed, image and weapon, then reset them
     def set_character(self, character):
 
         self.character = character
         self.width = character["width"]
         self.height = character["height"]
         self.speed = BASE_SPEED * character["speed"]
-        self.weapon = Weapon(character["weapon_name"], character["weapon_length"],
-                             character["weapon_thickness"], character["knockback"],
-                             character["cooldown"])
+
+        # Load the character's image
+        if character["character"] != "default":
+
+            image_path = os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                "images",
+                character["character"] + ".png"
+            )
+
+            self.image = pygame.image.load(image_path).convert_alpha()
+
+            # Resize image to character's height and width
+            self.image = pygame.transform.scale(
+                self.image, (self.width, self.height)
+        )
+            # Allow images to flip direction based on direction they are going
+            if character["facing"] == "left":
+                self.image = pygame.transform.flip(self.image, True, False)
+
+            # Opposite facing image creation
+            self.image_left = pygame.transform.flip(self.image, True, False)
+        # Create the character's weapon
+        self.weapon = Weapon(
+            character["weapon_name"],
+            character["weapon_length"],
+            character["weapon_thickness"],
+            character["knockback"],
+            character["cooldown"]
+        )
 
         self.reset()
 
@@ -83,7 +112,10 @@ class Player:
         self.y = self.ground_y - self.height   # Feet start on the platform
         self.vel_x = 0           # Knockback speed
         self.vel_y = 0
-        self.facing = 1          # 1 = right, -1 = left
+        if self.name =="Player 1":
+            self.facing = 1 # 1 = right, -1 = left
+        else:
+            self.facing = -1
         self.on_ground = False
         self.jumps_used = 0
         self.jump_held = False
@@ -156,5 +188,17 @@ class Player:
     # Initially draw, and continually redraw players when players move
     def draw(self, screen):
 
-        pygame.draw.rect(screen, self.color, (self.x, self.y, self.width, self.height))
+        # Draw the character's image
+        if hasattr(self, "image"):
+            # Face right direction based on weapon
+            # Face right
+            if self.facing == 1:
+                screen.blit(self.image, (self.x, self.y))
+            # Face left
+            else:
+                screen.blit(self.image_left, (self.x, self.y))
+        else:
+            pygame.draw.rect(screen, self.color, self.rect)
+
+        # Draw weapon
         self.weapon.draw(screen, self)
