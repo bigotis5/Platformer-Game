@@ -44,7 +44,7 @@ def main():
     clock = pygame.time.Clock()
 
     # Create menu screens and load the characters
-    menu = Menu(WIDTH, HEIGHT)
+    menu = Menu(WIDTH, HEIGHT, characters)
     characters = load_characters(CSV_PATH)
     ids = [character["id"] for character in characters]
     invalid_message = "Please enter a valid ID: 1, 2, 3"
