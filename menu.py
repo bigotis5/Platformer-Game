@@ -17,10 +17,10 @@ class Menu:
         self.big_font = pygame.font.SysFont("arial", 40, bold=True)
         self.font = pygame.font.SysFont("arial", 28)
         self.small_font = pygame.font.SysFont("arial", 22)
-
-    self.portraits = {}
-    if characters:
-        self.load_portraits(characters)
+        
+        self.portraits = {}
+            if characters:
+                self.load_portraits(characters)
 
     # Load fighter pictures into the menu from the images file
     def load_portraits(self, characters):
