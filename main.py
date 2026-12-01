@@ -54,6 +54,7 @@ def main():
         "left": pygame.K_a,
         "right": pygame.K_d,
         "jump": pygame.K_w,
+        "down": pygame.K_s,
         "attack": pygame.K_f
     }, "Player 1")
 
@@ -62,6 +63,7 @@ def main():
         "left": pygame.K_LEFT,
         "right": pygame.K_RIGHT,
         "jump": pygame.K_UP,
+        "down": pygame.K_DOWN,
         "attack": pygame.K_RSHIFT
     }, "Player 2")
 
