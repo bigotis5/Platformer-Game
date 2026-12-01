@@ -55,7 +55,7 @@ def main():
         "right": pygame.K_d,
         "jump": pygame.K_w,
         "attack": pygame.K_f
-    })
+    }, "Player 1")
 
     # Create player 2 (x, platform top, color, controls, name)
     player2 = Player(740, 300, (0, 0, 255), {
@@ -63,7 +63,7 @@ def main():
         "right": pygame.K_RIGHT,
         "jump": pygame.K_UP,
         "attack": pygame.K_RSHIFT
-    })
+    }, "Player 2")
 
     state = SELECT
     select_step = 0   # 0 = player 1 is picking, 1 = player 2 is picking
