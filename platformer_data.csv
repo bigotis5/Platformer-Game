@@ -1,6 +1,6 @@
 id,character,character_width,character_height,speed,weapon_name,weapon_length,weapon_thickness,knockback,cooldown,facing
-1,knight,40,100,1,sword,80,8,48,30,right
+1,knight,40,100,1,sword,80,8,48,30,left
 2,brawler,30,100,1.5,fist,40,30,42,20,right
 3,tank,60,125,0.5,claymore,80,15,72,60,right
-4,ninja,30,80,2,dagger,30,8,35,10,right
+4,ninja,30,80,2,dagger,30,8,35,10,left
 5,sniper,40,80,1,staff,110,8,60,60,right
