@@ -119,6 +119,7 @@ class Player:
         self.on_ground = False
         self.jumps_used = 0
         self.jump_held = False
+        self.drop_timer = 0
         self.weapon.reset()
 
     # Rectangle used for collisions
@@ -161,6 +162,24 @@ class Player:
         if abs(self.vel_x) < 0.1:
             self.vel_x = 0
 
+        # Count down drop-through grace frames
+        if self.drop_timer > 0:
+            self.drop_timer -= 1
+
+        # Drop through smaller (one-way) platforms when pressing down
+        down_key = self.controls.get("down")
+        if down_key and keys[down_key] and self.on_ground and self.drop_timer == 0:
+            feet_y = self.y + self.height
+            for platform in platforms:
+                overlaps_x = self.rect.right > platform.rect.left and self.rect.left < platform.rect.right
+                standing_on_top = abs(feet_y - platform.rect.top) <= 2
+                if platform.one_way and overlaps_x and standing_on_top:
+                    self.drop_timer = 10
+                    self.on_ground = False
+                    self.y += 2
+                    self.vel_y = max(self.vel_y, 1)
+                    break
+
         # Apply gravity
         previous_bottom = self.y + self.height
         self.vel_y += GRAVITY
@@ -171,6 +190,8 @@ class Player:
         if self.vel_y >= 0:
             new_bottom = self.y + self.height
             for platform in platforms:
+                if platform.one_way and self.drop_timer > 0:
+                    continue
                 overlaps_x = self.rect.right > platform.rect.left and self.rect.left < platform.rect.right
                 crossed_top = previous_bottom <= platform.rect.top <= new_bottom
                 if overlaps_x and crossed_top:
