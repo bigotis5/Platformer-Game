@@ -33,4 +33,3 @@ def draw_platforms(screen):
 
     for platform in platforms:
         platform.draw(screen)
-
