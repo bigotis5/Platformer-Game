@@ -8,6 +8,7 @@ from player import Player, load_characters
 from game_platform import platforms, draw_platforms
 from combat import handle_combat
 from menu import Menu
+from stats import Stats
 
 WIDTH = 1000
 HEIGHT = 600
@@ -46,6 +47,10 @@ def main():
     # Create menu screens and load the characters
     characters = load_characters(CSV_PATH)
     menu = Menu(WIDTH, HEIGHT, characters)
+
+    # Match history
+    stats = Stats()
+
     ids = [character["id"] for character in characters]
     invalid_message = "Please enter a valid ID: 1, 2, 3"
 
@@ -151,6 +156,11 @@ def main():
                     else:
                         winner, loser = player1, player2
                     state = GAME_OVER
+
+
+                    # Save the result to the match history
+                    if winner is not None:
+                        stats.add_match(winner.character["character"], loser.character["character"])
 
             # Color background with light blue
             screen.fill((135, 206, 235))
