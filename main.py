@@ -5,7 +5,7 @@
 import os
 import pygame
 from player import Player, load_characters
-from game_platform import platforms, draw_platforms
+from game_platform import platforms, draw_platforms, MAP_NAMES, get_map_platforms  # >>> ADDED: MAP_NAMES, get_map_platforms
 from combat import handle_combat
 from menu import Menu
 from stats import Stats
@@ -79,6 +79,8 @@ def main():
     p1_choice = None
     winner = None
     loser = None
+    current_map_index = 0   # >>> ADDED: tracks selected map
+    show_settings = False   # >>> ADDED: toggles settings overlay
 
     # Main loop for game
     running = True
@@ -94,7 +96,16 @@ def main():
 
                 # Character select: type an id, press enter to confirm
                 if state == SELECT:
-                    if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                    if event.key == pygame.K_TAB:  # >>> ADDED: toggle settings/map overlay
+                        show_settings = not show_settings
+                    elif show_settings:  # >>> ADDED: handle keys inside settings overlay
+                        if event.key == pygame.K_1:
+                            current_map_index = (current_map_index + 1) % len(MAP_NAMES)
+                        elif event.key == pygame.K_2:
+                            menu.cycle_bg_color()
+                        elif event.key == pygame.K_3:
+                            menu.toggle_language()
+                    elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
                         choice = find_character(characters, input_text)
 
                         if choice is None:
@@ -128,17 +139,23 @@ def main():
                         input_text = ""
                         error = ""
                         p1_choice = None
+                        show_settings = False  # >>> ADDED
                         state = SELECT
+
+        active_map_name = MAP_NAMES[current_map_index]  # >>> ADDED
+        active_platforms = get_map_platforms(active_map_name)  # >>> ADDED
 
         if state == SELECT:
             menu.draw_character_select(screen, characters, select_step, input_text, p1_choice,
-                                       player1.color, player2.color, error)
+                                       player1.color, player2.color, error, active_map_name)  # >>> ADDED: active_map_name
+            if show_settings:  # >>> ADDED
+                menu.draw_settings_overlay(screen, active_map_name)
 
         else:
             if state == PLAYING:
                 # Move players
-                player1.move(platforms)
-                player2.move(platforms)
+                player1.move(active_platforms)  # >>> ADDED: use active_platforms
+                player2.move(active_platforms)  # >>> ADDED: use active_platforms
 
                 # Check weapon hits
                 handle_combat(player1, player2)
@@ -166,7 +183,7 @@ def main():
             screen.fill((135, 206, 235))
 
             # Draw platforms from game_platform file
-            draw_platforms(screen)
+            draw_platforms(screen, active_platforms)  # >>> ADDED: use active_platforms
 
             # Draw players
             player1.draw(screen)
