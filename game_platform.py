@@ -31,8 +31,31 @@ platforms = [
     Platform(412, 190, 175, 30, one_way=True)    # Top middle platform
 ]
 
-# Draw every platform
-def draw_platforms(screen):
+# Different map layouts players can pick from
+MAPS = {
+    "Map #1": platforms,
+    "Map #2": [
+        Platform(100, 460, 800, 30, one_way=False),
+        Platform(140, 330, 140, 25, one_way=True),
+        Platform(720, 330, 140, 25, one_way=True),
+        Platform(290, 220, 150, 25, one_way=True),
+        Platform(560, 220, 150, 25, one_way=True),
+    ],
+    "Map #3": [
+        Platform(180, 450, 640, 30, one_way=False),
+        Platform(380, 310, 240, 25, one_way=True),
+        Platform(200, 200, 150, 25, one_way=True),
+        Platform(650, 200, 150, 25, one_way=True),
+    ],
+}
 
-    for platform in platforms:
+MAP_NAMES = list(MAPS.keys())
+
+def get_map_platforms(map_name):
+    return MAPS.get(map_name, platforms)
+
+# Draw every platform
+def draw_platforms(screen, platform_list=None):  # >>> ADDED: optional platform_list parameter
+    target_platforms = platform_list if platform_list is not None else platforms  # >>> ADDED
+    for platform in target_platforms:  # >>> ADDED
         platform.draw(screen)
