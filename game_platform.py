@@ -1,6 +1,6 @@
 #Authors: Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
 #Date: 11/14/26
-#Description: Player class for movement, jumping, gravity, dropping through platforms, and attacking.
+#Description: Platform class and map layouts for the platformer game.
 
 import pygame
 
