@@ -17,6 +17,7 @@ Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
 - Select Fighters
 - The first player to fall off screen loses
 - The game over screen shows the winner's wins, win rate, and the fighter with the most wins
+- Click "Match History" on the character select screen to see the last 10 matches, then click "Back" to return
 ## NOTE FOR SYSTEM
 Pygame is not compatible with Python 3.14 and requires pygame-ce
 ## Requirements
