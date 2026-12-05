@@ -9,6 +9,7 @@ from game_platform import platforms, draw_platforms, MAP_NAMES, get_map_platform
 from combat import handle_combat
 from menu import Menu
 from stats import Stats
+from button import Button
 
 # Size of the game window in pixels
 WIDTH = 1000
@@ -21,6 +22,7 @@ CSV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "platformer_
 SELECT = "select"
 PLAYING = "playing"
 GAME_OVER = "game_over"
+HISTORY = "history"
 
 
 # Find a character by the id the player typed
@@ -56,6 +58,10 @@ def main():
 
     # Match history
     stats = Stats()
+
+    # Buttons to open and close the match history screen
+    history_button = Button(820, 555, 160, 35, "Match History")
+    back_button = Button(20, 545, 120, 40, "Back")
 
     # List of every valid character id
     ids = [character["id"] for character in characters]
@@ -115,6 +121,13 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+
+            # Mouse clicks on the history buttons
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if state == SELECT and history_button.is_clicked(event.pos):
+                    state = HISTORY
+                elif state == HISTORY and back_button.is_clicked(event.pos):
+                    state = SELECT
 
             # A key was pressed
             if event.type == pygame.KEYDOWN:
@@ -196,9 +209,27 @@ def main():
             menu.draw_character_select(screen, characters, select_step, input_text, p1_choice,
                                        player1.color, player2.color, error, active_map_name)
 
+            # Draw the Match History button
+            history_button.draw(screen, menu.small_font)
+
             # Draw the settings menu on top if it's open
             if show_settings:
                 menu.draw_settings_overlay(screen, active_map_name)
+
+        # Match history screen
+        elif state == HISTORY:
+            screen.fill((20, 25, 50))
+            menu.draw_text(screen, "MATCH HISTORY", menu.big_font, (255, 255, 255), (WIDTH // 2, 50))
+
+            # Last 10 matches, newest first
+            recent = stats.history.iloc[::-1].head(10)
+            y = 110
+            for match_winner, match_loser in zip(recent["winner"], recent["loser"]):
+                menu.draw_text(screen, match_winner.capitalize() + " beat " + match_loser.capitalize(),
+                               menu.font, (230, 230, 230), (WIDTH // 2, y))
+                y += 40
+
+            back_button.draw(screen, menu.small_font)
 
         # Fighting or game over
         else:
