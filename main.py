@@ -1,22 +1,24 @@
 #Authors: Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
-# Date: 11/15/26
-#Description: Make a platformer game in python for  a school project.
+#Date: 12/5/26
+#Description: Main file for King of Platforms. Runs the character select screen,
+#             the settings menu, the fight between the two players, and the game over screen.
 
 import os
 import pygame
 from player import Player, load_characters
-from game_platform import platforms, draw_platforms, MAP_NAMES, get_map_platforms  # >>> ADDED: MAP_NAMES, get_map_platforms
+from game_platform import platforms, draw_platforms, MAP_NAMES, get_map_platforms
 from combat import handle_combat
 from menu import Menu
 from stats import Stats
 
+# Size of the game window in pixels
 WIDTH = 1000
 HEIGHT = 600
 
 # Character data file (keep it in the same folder as this file)
 CSV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "platformer_data.csv")
 
-# Game states
+# Game states (which screen the game is on)
 SELECT = "select"
 PLAYING = "playing"
 GAME_OVER = "game_over"
@@ -25,13 +27,18 @@ GAME_OVER = "game_over"
 # Find a character by the id the player typed
 def find_character(characters, text):
 
+    # Only check if the player typed a number
     if text.isdigit():
+        # Look through every character for a matching id
         for character in characters:
             if character["id"] == int(text):
                 return character
+
+    # No matching character
     return None
 
 
+# Runs the whole game
 def main():
 
     # Initialize pygame
@@ -41,17 +48,20 @@ def main():
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     pygame.display.set_caption("Platform Fighter")
 
-    # Create clock
+    # Create clock to control game speed
     clock = pygame.time.Clock()
 
-    # Create menu screens and load the characters
+    # Load the characters from the CSV and create the menu screens
     characters = load_characters(CSV_PATH)
     menu = Menu(WIDTH, HEIGHT, characters)
 
     # Match history
     stats = Stats()
 
+    # List of every valid character id
     ids = [character["id"] for character in characters]
+
+    # Message shown when an invalid id is typed
     invalid_message = "Please enter a valid ID: 1, 2, 3"
 
     # Create player 1 (x, platform top, color, controls, name)
@@ -72,17 +82,32 @@ def main():
         "attack": pygame.K_RSHIFT
     }, "Player 2")
 
+    # Start on the character select screen
     state = SELECT
-    select_step = 0   # 0 = player 1 is picking, 1 = player 2 is picking
+
+    # 0 = player 1 is picking, 1 = player 2 is picking
+    select_step = 0
+
+    # Number the player is typing
     input_text = ""
+
+    # Error message to show (empty means no error)
     error = ""
+
+    # Character player 1 picked
     p1_choice = None
+
+    # Winner and loser of the last match
     winner = None
     loser = None
-    current_map_index = 0   # >>> ADDED: tracks selected map
-    show_settings = False   # >>> ADDED: toggles settings overlay
 
-    # Main loop for game
+    # Which map is selected
+    current_map_index = 0
+
+    # True when the settings menu is open
+    show_settings = False
+
+    # Main loop for game (keeps looping while True)
     running = True
 
     while running:
@@ -92,72 +117,98 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
 
+            # A key was pressed
             if event.type == pygame.KEYDOWN:
 
                 # Character select: type an id, press enter to confirm
                 if state == SELECT:
-                    if event.key == pygame.K_TAB:  # >>> ADDED: toggle settings/map overlay
+
+                    # Tab opens or closes the settings menu
+                    if event.key == pygame.K_TAB:
                         show_settings = not show_settings
-                    elif show_settings:  # >>> ADDED: handle keys inside settings overlay
+
+                    # Keys inside the settings menu
+                    elif show_settings:
+                        # 1 changes the map
                         if event.key == pygame.K_1:
                             current_map_index = (current_map_index + 1) % len(MAP_NAMES)
+                        # 2 changes the menu background color
                         elif event.key == pygame.K_2:
                             menu.cycle_bg_color()
+                        # 3 switches between English and Spanish
                         elif event.key == pygame.K_3:
                             menu.toggle_language()
+
+                    # Enter confirms the typed id
                     elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
                         choice = find_character(characters, input_text)
 
+                        # Typed id doesn't exist, show the error
                         if choice is None:
                             error = invalid_message
+
+                        # Player 1 picked, now it's player 2's turn
                         elif select_step == 0:
                             p1_choice = choice
                             select_step = 1
                             input_text = ""
                             error = ""
+
+                        # Player 2 picked, give both players their characters and start
                         else:
                             player1.set_character(p1_choice)
                             player2.set_character(choice)
                             state = PLAYING
 
+                    # Backspace deletes the last digit typed
                     elif event.key == pygame.K_BACKSPACE:
                         input_text = input_text[:-1]
                         error = ""
 
+                    # Add a typed digit (up to 2 digits)
                     elif event.unicode in "0123456789" and event.unicode != "" and len(input_text) < 2:
                         input_text += event.unicode
                         error = ""
 
                 # Rematch or go back to character select from the game over screen
                 elif state == GAME_OVER:
+
+                    # R restarts the match with the same characters
                     if event.key == pygame.K_r:
                         player1.reset()
                         player2.reset()
                         state = PLAYING
+
+                    # Esc goes back to character select
                     elif event.key == pygame.K_ESCAPE:
                         select_step = 0
                         input_text = ""
                         error = ""
                         p1_choice = None
-                        show_settings = False  # >>> ADDED
+                        show_settings = False
                         state = SELECT
 
-        active_map_name = MAP_NAMES[current_map_index]  # >>> ADDED
-        active_platforms = get_map_platforms(active_map_name)  # >>> ADDED
+        # Get the name and platforms of the selected map
+        active_map_name = MAP_NAMES[current_map_index]
+        active_platforms = get_map_platforms(active_map_name)
 
+        # Draw the character select screen
         if state == SELECT:
             menu.draw_character_select(screen, characters, select_step, input_text, p1_choice,
-                                       player1.color, player2.color, error, active_map_name)  # >>> ADDED: active_map_name
-            if show_settings:  # >>> ADDED
+                                       player1.color, player2.color, error, active_map_name)
+
+            # Draw the settings menu on top if it's open
+            if show_settings:
                 menu.draw_settings_overlay(screen, active_map_name)
 
+        # Fighting or game over
         else:
             if state == PLAYING:
                 # Move players
-                player1.move(active_platforms)  # >>> ADDED: use active_platforms
-                player2.move(active_platforms)  # >>> ADDED: use active_platforms
+                player1.move(active_platforms)
+                player2.move(active_platforms)
 
-                # Check weapon hits
+                # Check weapon hits (each player attacking the other)
                 handle_combat(player1, player2)
                 handle_combat(player2, player1)
 
@@ -165,6 +216,7 @@ def main():
                 p1_out = player1.is_out(WIDTH, HEIGHT)
                 p2_out = player2.is_out(WIDTH, HEIGHT)
 
+                # Decide the winner (both falling at once is a tie)
                 if p1_out or p2_out:
                     if p1_out and p2_out:
                         winner, loser = None, None
@@ -181,8 +233,8 @@ def main():
             # Color background with light blue
             screen.fill((135, 206, 235))
 
-            # Draw platforms from game_platform file
-            draw_platforms(screen, active_platforms)  # >>> ADDED: use active_platforms
+            # Draw the platforms of the selected map
+            draw_platforms(screen, active_platforms)
 
             # Draw players
             player1.draw(screen)
@@ -211,5 +263,7 @@ def main():
     # Close pygame if quit
     pygame.quit()
 
+
+# Only start the game when this file is run directly
 if __name__ == "__main__":
     main()
