@@ -174,7 +174,6 @@ def main():
                         winner, loser = player1, player2
                     state = GAME_OVER
 
-
                     # Save the result to the match history
                     if winner is not None:
                         stats.add_match(winner.character["character"], loser.character["character"])
@@ -193,6 +192,16 @@ def main():
             if state == GAME_OVER:
                 menu.draw_game_over_screen(screen, winner, loser)
 
+                # Show the winner's stats under the win screen
+                if winner is not None:
+                    name = winner.character["character"]
+                    wins = stats.wins(name)
+                    rate = round(stats.win_rate(name))
+                    stats_text = name.capitalize() + ": " + str(wins) + " wins, " + str(rate) + "% win rate"
+                    menu.draw_text(screen, stats_text, menu.font, (255, 255, 255), (WIDTH // 2, 525))
+                    menu.draw_text(screen, "Most wins overall: " + stats.top_character().capitalize(),
+                                   menu.small_font, (220, 220, 220), (WIDTH // 2, 565))
+
         # Update display
         pygame.display.flip()
 
@@ -201,7 +210,6 @@ def main():
 
     # Close pygame if quit
     pygame.quit()
-
 
 if __name__ == "__main__":
     main()
