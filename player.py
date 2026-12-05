@@ -1,6 +1,6 @@
 #Authors: Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
 # Date: 11/15/26
-#Description: Make a platformer game in python for  a school project.
+#Description: Player class for movement, jumping, gravity, dropping through platforms, and attacking
 
 import csv
 import pygame
