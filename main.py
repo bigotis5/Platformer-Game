@@ -1,7 +1,6 @@
 #Authors: Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
-#Date: 12/5/26
-#Description: Main file for King of Platforms. Runs the character select screen,
-#             the settings menu, the fight between the two players, and the game over screen.
+#Date: 11/15/26
+#Description: Main file for King of Platforms. Runs character select, settings, the fight, and the game over screen.
 
 import os
 import pygame
