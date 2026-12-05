@@ -3,18 +3,21 @@ A 2D multiplayer platformer fighting game where players can pick from a variety 
 ## Authors: 
 Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
 ## How to Install and Run
-- Install pygame-ce: python3 -m pip install pygame-ce
+- Install pygame-ce and pandas: python3 -m pip install pygame-ce pandas
 - Download Repository
 - In the project folder, run: python3 main.py
 ## Controls
 - The game is played using keyboard controls:
-- **PLAYER 1:** Move left (A), Move Right (D), Jump (W), Attack (F)
-- **PLAYER 2:** Move left (Left Arrow), Move Right (Right Arrow), Jump (Up Arrow), Attack (Right Shift)
+- **PLAYER 1:** Move left (A), Move Right (D), Jump (W), Drop down (S), Attack (F)
+- **PLAYER 2:** Move left (Left Arrow), Move Right (Right Arrow), Jump (Up Arrow), Drop down (Down Arrow), Attack (Right Shift)
 - Press jump twice to double jump
+- Press Tab on the character select screen to open settings (change map, background, and language)
 ## How to Play
 - Select Fighters
 - The first player to fall off screen loses
+- The game over screen shows the winner's wins, win rate, and the fighter with the most wins
 ## NOTE FOR SYSTEM
 Pygame is not compatible with Python 3.14 and requires pygame-ce
 ## Requirements
-pygame-ce
+- pygame-ce
+- pandas
