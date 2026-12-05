@@ -3,9 +3,10 @@ A 2D multiplayer platformer fighting game where players can pick from a variety 
 ## Authors: 
 Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
 ## How to Install and Run
-- Install pygame-ce and pandas: python3 -m pip install pygame-ce pandas
+- Install pygame-ce, pandas, and pytest: python3 -m pip install pygame-ce pandas pytest
 - Download Repository
 - In the project folder, run: python3 main.py
+- To run the tests, in the project folder run: python3 -m pytest
 ## Controls
 - The game is played using keyboard controls:
 - **PLAYER 1:** Move left (A), Move Right (D), Jump (W), Drop down (S), Attack (F)
@@ -21,3 +22,4 @@ Pygame is not compatible with Python 3.14 and requires pygame-ce
 ## Requirements
 - pygame-ce
 - pandas
+- pytest
