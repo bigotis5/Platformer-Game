@@ -47,3 +47,36 @@ def test_win_rate():
 
     # A character who never played has a 0% win rate
     assert match_stats.win_rate("sniper") == 0.0
+
+# Checks that top_character() returns the character that currently has the most amount of wins
+def test_top_character():
+
+    match_stats = fresh_stats()
+    match_stats.add_match("knight", "tank")
+    match_stats.add_match("knight", "ninja")
+    match_stats.add_match("brawler", "sniper")
+
+    assert match_stats.top_character() == "knight"
+
+# Checks that top_character() returns None when no matches have been played, instead of crashing
+def test_top_character_empty():
+
+    match_stats = fresh_stats()
+
+    assert match_stats.top_character() is None
+
+# Checks that match history is correctly saved and loaded from the CSV file that holds the data, data won't 
+# disappear when program is closed and opened again
+def test_load_saved_history():
+
+    match_stats = fresh_stats()
+    match_stats.add_match("knight", "tank")
+    match_stats.add_match("ninja", "brawler")
+
+    # Create another Stats object with the same CSV file, but to read it this time, rather than write
+    new_stats = Stats()
+
+    assert new_stats.wins("knight") == 1
+    assert new_stats.wins("ninja") == 1
+    assert new_stats.wins("tank") == 0
+    assert len(new_stats.history) == 2
