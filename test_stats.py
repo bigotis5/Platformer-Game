@@ -55,6 +55,7 @@ def test_top_character():
     match_stats.add_match("knight", "tank")
     match_stats.add_match("knight", "ninja")
     match_stats.add_match("brawler", "sniper")
+    match_stats.add_match("knight", "brawler")
 
     assert match_stats.top_character() == "knight"
 
@@ -65,7 +66,7 @@ def test_top_character_empty():
 
     assert match_stats.top_character() is None
 
-# Checks that match history is correctly saved and loaded from the CSV file that holds the data, data won't 
+# Checks that match history is correctly saved and loaded from the CSV file that holds the data, data won't
 # disappear when program is closed and opened again
 def test_load_saved_history():
 
@@ -73,7 +74,8 @@ def test_load_saved_history():
     match_stats.add_match("knight", "tank")
     match_stats.add_match("ninja", "brawler")
 
-    # Create another Stats object with the same CSV file, but to read it this time, rather than write
+    # Create another Stats object with the same CSV file, but to read it this time, counting how many wins
+    # each character has
     new_stats = Stats()
 
     assert new_stats.wins("knight") == 1
