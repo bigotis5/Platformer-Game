@@ -1,5 +1,5 @@
 #Authors: Connor O'Donnell, Hugh O'Donnell, Christian Arroyo, Kyle Eliazo
-#Date: 11/15/26
+#Date: 12/6/26
 #Description: Main file for King of Platforms. Runs character select, settings, the fight, and the game over screen.
 
 import os
