@@ -184,5 +184,5 @@ class Menu:
             self.draw_text(screen, loser.name + " loses - fell off the platform", self.font, (220, 220, 220),
                            (center_x, 280))
 
-        self.draw_text(screen, self.t("rematch"), self.big_font, (255, 215, 0), (center_x, 400))  # >>> ADDED
-        self.draw_text(screen, self.t("esc"), self.font, (255, 255, 255), (center_x, 460))  # >>> ADDED
+        self.draw_text(screen, self.t("rematch"), self.big_font, (255, 215, 0), (center_x, 360))  # >>> ADDED
+        self.draw_text(screen, self.t("esc"), self.font, (255, 255, 255), (center_x, 400))  # >>> ADDED
