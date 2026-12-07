@@ -24,6 +24,9 @@ PLAYING = "playing"
 GAME_OVER = "game_over"
 HISTORY = "history"
 
+# Length of one match in seconds
+MATCH_SECONDS = 60
+
 
 # Find a character by the id the player typed
 def find_character(characters, text):
@@ -112,6 +115,16 @@ def main():
     # True when the settings menu is open
     show_settings = False
 
+    # Time left in the match (milliseconds) and whether the match is paused
+    time_left_ms = MATCH_SECONDS * 1000
+    paused = False
+
+    # True if the last match ended because the clock ran out
+    timed_out = False
+
+    # Milliseconds the last frame took (used to count the clock down)
+    frame_ms = 0
+
     # Main loop for game (keeps looping while True)
     running = True
 
@@ -170,6 +183,9 @@ def main():
                         else:
                             player1.set_character(p1_choice)
                             player2.set_character(choice)
+                            time_left_ms = MATCH_SECONDS * 1000
+                            paused = False
+                            timed_out = False
                             state = PLAYING
 
                     # Backspace deletes the last digit typed
@@ -182,6 +198,23 @@ def main():
                         input_text += event.unicode
                         error = ""
 
+                # Esc pauses or resumes the match
+                elif state == PLAYING:
+                    if event.key == pygame.K_ESCAPE:
+                        paused = not paused
+
+                    # Q quits the paused match back to character select
+                    elif paused and event.key == pygame.K_q:
+                        player1.reset()
+                        player2.reset()
+                        paused = False
+                        select_step = 0
+                        input_text = ""
+                        error = ""
+                        p1_choice = None
+                        show_settings = False
+                        state = SELECT
+
                 # Rematch or go back to character select from the game over screen
                 elif state == GAME_OVER:
 
@@ -189,6 +222,8 @@ def main():
                     if event.key == pygame.K_r:
                         player1.reset()
                         player2.reset()
+                        time_left_ms = MATCH_SECONDS * 1000
+                        timed_out = False
                         state = PLAYING
 
                     # Esc goes back to character select
@@ -233,7 +268,10 @@ def main():
 
         # Fighting or game over
         else:
-            if state == PLAYING:
+            if state == PLAYING and not paused:
+                # Count the clock down
+                time_left_ms -= frame_ms
+
                 # Move players
                 player1.move(active_platforms)
                 player2.move(active_platforms)
@@ -254,6 +292,7 @@ def main():
                         winner, loser = player2, player1
                     else:
                         winner, loser = player1, player2
+                    timed_out = False
                     state = GAME_OVER
 
                     # Save the result to the match history, characters and players
@@ -265,6 +304,13 @@ def main():
                             loser.name
                         )
 
+                # Time ran out and nobody has won, so the match is a tie
+                elif time_left_ms <= 0:
+                    time_left_ms = 0
+                    winner, loser = None, None
+                    timed_out = True
+                    state = GAME_OVER
+
             # Color background with light blue
             screen.fill((135, 206, 235))
 
@@ -275,9 +321,17 @@ def main():
             player1.draw(screen)
             player2.draw(screen)
 
+            # Match clock in the top right corner
+            if state in (PLAYING, GAME_OVER):
+                menu.draw_timer(screen, time_left_ms)
+
+            # Pause menu on top of the frozen match
+            if state == PLAYING and paused:
+                menu.draw_pause_menu(screen)
+
             # Win and lose screen on top of the last frame
             if state == GAME_OVER:
-                menu.draw_game_over_screen(screen, winner, loser)
+                menu.draw_game_over_screen(screen, winner, loser, timed_out)
 
                 # Show the winner's stats under the win screen
                 if winner is not None:
@@ -315,7 +369,7 @@ def main():
         pygame.display.flip()
 
         # Limit game to 60 FPS
-        clock.tick(60)
+        frame_ms = clock.tick(60)
 
     # Close pygame if quit
     pygame.quit()
