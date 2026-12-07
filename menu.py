@@ -165,9 +165,33 @@ class Menu:
         self.draw_text(screen, f"[3] Language: {lang_label}", self.font, (180, 255, 180), (cx, box.top + 215))
         self.draw_text(screen, "Press TAB again to close", self.small_font, (210, 210, 210), (cx, box.bottom - 35))
 
+    # Match clock in the top right corner (turns red in the last 10 seconds)
+    def draw_timer(self, screen, time_left_ms):
+
+        seconds = max(0, (time_left_ms + 999) // 1000)
+        color = (200, 0, 0) if seconds <= 10 else (255, 255, 255)
+
+        box = pygame.Rect(self.width - 110, 10, 100, 44)
+        pygame.draw.rect(screen, (15, 18, 30), box, border_radius=8)
+        pygame.draw.rect(screen, (180, 190, 220), box, width=2, border_radius=8)
+        self.draw_text(screen, str(seconds // 60) + ":" + str(seconds % 60).zfill(2),
+                       self.big_font, color, box.center)
+
+    # Pause menu, drawn on top of the frozen match
+    def draw_pause_menu(self, screen):
+
+        overlay = pygame.Surface((self.width, self.height), pygame.SRCALPHA)
+        overlay.fill((0, 0, 0, 170))
+        screen.blit(overlay, (0, 0))
+
+        center_x = self.width // 2
+        self.draw_text(screen, "PAUSED", self.title_font, (255, 255, 255), (center_x, 200))
+        self.draw_text(screen, "Press ESC to Resume", self.big_font, (255, 215, 0), (center_x, 300))
+        self.draw_text(screen, "Press Q to Quit to Character Select", self.font, (255, 255, 255), (center_x, 360))
+
     # Win and lose screen, drawn on top of the last frame of the game
     # winner and loser are Player objects (both None means a tie)
-    def draw_game_over_screen(self, screen, winner, loser):
+    def draw_game_over_screen(self, screen, winner, loser, timed_out=False):
 
         # Dim the game behind the text
         overlay = pygame.Surface((self.width, self.height), pygame.SRCALPHA)
@@ -178,7 +202,10 @@ class Menu:
 
         if winner is None:
             self.draw_text(screen, "IT'S A TIE!", self.title_font, (255, 255, 255), (center_x, 200))
-            self.draw_text(screen, "Both players fell off at the same time", self.font, (220, 220, 220), (center_x, 280))
+            if timed_out:
+                self.draw_text(screen, "Time's up - nobody won in time", self.font, (220, 220, 220), (center_x, 280))
+            else:
+                self.draw_text(screen, "Both players fell off at the same time", self.font, (220, 220, 220), (center_x, 280))
         else:
             self.draw_text(screen, winner.name.upper() + " WINS!", self.title_font, winner.color, (center_x, 200))
             self.draw_text(screen, loser.name + " loses - fell off the platform", self.font, (220, 220, 220),
