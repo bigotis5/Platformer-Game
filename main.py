@@ -256,9 +256,14 @@ def main():
                         winner, loser = player1, player2
                     state = GAME_OVER
 
-                    # Save the result to the match history
+                    # Save the result to the match history, characters and players
                     if winner is not None:
-                        stats.add_match(winner.character["character"], loser.character["character"])
+                        stats.add_match(
+                            winner.character["character"],
+                            loser.character["character"],
+                            winner.name,
+                            loser.name
+                        )
 
             # Color background with light blue
             screen.fill((135, 206, 235))
@@ -280,9 +285,31 @@ def main():
                     wins = stats.wins(name)
                     rate = round(stats.win_rate(name))
                     stats_text = name.capitalize() + ": " + str(wins) + " wins, " + str(rate) + "% win rate"
-                    menu.draw_text(screen, stats_text, menu.font, (255, 255, 255), (WIDTH // 2, 525))
+                    menu.draw_text(screen, stats_text, menu.font, (255, 255, 255), (WIDTH // 2, 475))
                     menu.draw_text(screen, "Most wins overall: " + stats.top_character().capitalize(),
                                    menu.small_font, (220, 220, 220), (WIDTH // 2, 565))
+                # Call for Player 1's win percentage
+                p1_wins = stats.player_wins("Player 1")
+                p1_rate = round(stats.player_win_rate("Player 1"))
+
+                menu.draw_text(screen, "Player 1: " + str(p1_wins) + " wins, " +
+                               str(p1_rate) + "% win rate",
+                               menu.small_font, (255, 255, 255), (WIDTH // 2, 510))
+
+                # Call for Player 2's win percentage
+                p2_wins = stats.player_wins("Player 2")
+                p2_rate = round(stats.player_win_rate("Player 2"))
+
+                menu.draw_text(screen, "Player 2: " + str(p2_wins) + " wins, " +
+                               str(p2_rate) + "% win rate",
+                               menu.small_font, (255, 255, 255), (WIDTH // 2, 535))
+
+                # Display which player has won the most in a session
+                top_player = stats.top_player()
+
+                if top_player is not None:
+                    menu.draw_text(screen, "Most winning player: " + top_player,
+                                   menu.small_font, (220, 220, 220), (WIDTH // 2, 590))
 
         # Update display
         pygame.display.flip()
